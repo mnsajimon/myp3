@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balanced MYP — Practice & Assessment</title>
+<meta name="description" content="Interactive MYP practice and assessment apps for MYP 1 Mathematics, MYP 3 Mathematics and MYP 3 Science.">
+<meta name="theme-color" content="#db3832">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23db3832'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --red: #db3832; --red-dark: #b32822; --ink: #22252a; --ink-soft: #3c414a;
+  --muted: #6b7280; --line: #e8e2da; --bg: #f6f3ee; --card: #fff;
+  --gold: #c08a2e; --green: #137a5a;
+  --shadow: 0 2px 4px rgba(24,28,35,.05), 0 16px 40px rgba(24,28,35,.08);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+body {
+  font-family: var(--font); color: var(--ink); min-height: 100vh;
+  background: radial-gradient(1100px 500px at 85% -10%, rgba(219,56,50,.07), transparent 60%), var(--bg);
+  line-height: 1.6; font-size: 17px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 70px; }
+.top {
+  display: flex; align-items: center; gap: 12px; padding: 22px 0;
+}
+.mark {
+  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(140deg, var(--red), #a92a24); color: #fff;
+  font-family: var(--serif); font-size: 22px; font-weight: 700; box-shadow: 0 8px 20px rgba(219,56,50,.28);
+}
+.top strong { display: block; font-size: 17px; line-height: 1.2; }
+.top span { display: block; font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.hero {
+  position: relative; overflow: hidden; padding: 42px 44px; border-radius: 24px; color: #fff;
+  background: radial-gradient(700px 320px at 88% -10%, rgba(219,56,50,.6), transparent 58%), linear-gradient(135deg,#20242a,#2a2f37 55%,#352a2a);
+  box-shadow: var(--shadow);
+}
+.hero::after {
+  content: ""; position: absolute; right: -80px; bottom: -130px; width: 330px; height: 330px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.12); box-shadow: 0 0 0 40px rgba(255,255,255,.03), 0 0 0 90px rgba(255,255,255,.02);
+}
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #f0b9b4; margin-bottom: 10px; }
+.hero h1 { font-family: var(--serif); font-size: clamp(34px,5vw,54px); font-weight: 600; letter-spacing: -.02em; line-height: 1.08; margin-bottom: 12px; position: relative; z-index: 1; }
+.hero p { max-width: 650px; color: rgba(255,255,255,.76); font-size: 16.5px; position: relative; z-index: 1; }
+.hero-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; position: relative; z-index: 1; }
+.hero-stats span { padding: 8px 13px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); font-size: 12.5px; font-weight: 650; }
+.section-head { margin: 38px 0 16px; }
+.section-head h2 { font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
+.section-head p { font-size: 14px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.card {
+  display: flex; flex-direction: column; padding: 22px 22px 18px; background: var(--card);
+  border: 1px solid var(--line); border-top: 4px solid var(--uc); border-radius: 16px; box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover { transform: translateY(-3px); }
+.icon { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--uc) 12%, white); color: #343a42; font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+.card h3 { font-size: 20px; line-height: 1.25; margin-bottom: 4px; }
+.card .year { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--faint, #6f6a5f); margin-bottom: 8px; }
+.card p { font-size: 14px; color: var(--muted); line-height: 1.55; flex: 1; }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 750; text-decoration: none; transition: background .15s ease; }
+.btn-main { background: var(--red); color: #fff; }
+.btn-main:hover { background: var(--red-dark); }
+.btn-alt { background: #faf8f4; color: var(--ink-soft); border: 1px solid var(--line); }
+.btn-alt:hover { background: #f3efe8; }
+.note { margin-top: 26px; padding: 16px 18px; border-radius: 13px; background: #fffaf2; border: 1px solid #f2e5cf; font-size: 13.5px; color: #7a5a24; }
+footer { text-align: center; font-size: 12.5px; color: #8b8578; margin-top: 40px; }
+@media (max-width: 620px) {
+  .wrap { padding: 0 14px 50px; }
+  .hero { padding: 28px 22px; border-radius: 18px; }
+  .card { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">M</div>
+    <div><strong>Balanced MYP</strong><span>Practice & assessment</span></div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Interactive learning · Years 7 and 9</p>
+    <h1>Practice, assess and build confidence.</h1>
+    <p>Six self-contained apps with fresh questions, worked explanations, whiteboards, progress tracking, points, stars and badges. Everything works on a laptop, tablet or phone.</p>
+    <div class="hero-stats">
+      <span>6 apps</span><span>3 subjects</span><span>No login needed</span><span>Progress saved on the device</span>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>Open an app</h2>
+    <p>Choose a subject, then start with the practice site or go straight to the assessments.</p>
+  </div>
+
+  <section class="grid">
+    <article class="card" style="--uc:#db3832">
+      <div class="icon">½</div>
+      <div class="year">IB MYP 1 · Year 7</div>
+      <h3>Mathematics</h3>
+      <p>14 units and 169 skills: number, fractions, decimals, ratios, algebra, geometry, measurement and data.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="myp1_maths_practice.html">Open practice →</a>
+        <a class="btn btn-alt" href="myp1_maths_assessment.html">Assessments</a>
+      </div>
+    </article>
+
+    <article class="card" style="--uc:#1d4ed8">
+      <div class="icon">xⁿ</div>
+      <div class="year">IB MYP 3 · Year 9</div>
+      <h3>Mathematics</h3>
+      <p>37 topics and 263 skills: integers, exponents, equations, functions, geometry, statistics, probability and more.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="myp3_maths_practice.html">Open practice →</a>
+        <a class="btn btn-alt" href="myp3_maths_assessment.html">Assessments</a>
+      </div>
+    </article>
+
+    <article class="card" style="--uc:#137a5a">
+      <div class="icon">⚛</div>
+      <div class="year">IB MYP 3 · Year 9</div>
+      <h3>Science</h3>
+      <p>37 topics and 370 key ideas: matter, reactions, forces, energy, waves, cells, genetics, ecosystems, Earth and space.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="myp3_science_practice.html">Open practice →</a>
+        <a class="btn btn-alt" href="myp3_science_assessment.html">Assessments</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="note"><strong>Teacher note:</strong> progress, points and badges are stored in each student’s browser using local storage. They are not sent to a server. Use the reset option in the practice sidebar to clear a device.</div>
+
+  <footer>Balanced MYP · Self-contained practice and assessment apps</footer>
+</div>
+</body>
+</html>
